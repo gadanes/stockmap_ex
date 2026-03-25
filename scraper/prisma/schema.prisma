@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Ticker {
+  id            String      @id @default(cuid())
+  symbol        String      @unique
+  companyName   String
+  marketCap     BigInt
+  sector        String?
+  currentPrice  Float
+  percentChange Float
+  isFreeFloat   Boolean
+  ownerships    Ownership[]
+}
+
+model Investor {
+  id         String      @id @default(cuid())
+  name       String
+  type       String
+  origin     String
+  ownerships Ownership[]
+}
+
+model Conglomerate {
+  id   String @id @default(cuid())
+  name String
+}
+
+model Ownership {
+  id           String   @id @default(cuid())
+  tickerId     String
+  investorId   String
+  shareCount   BigInt
+  percentage   Float
+  reportedDate DateTime
+  
+  ticker       Ticker   @relation(fields: [tickerId], references: [id])
+  investor     Investor @relation(fields: [investorId], references: [id])
+}
+
+model NetworkEdge {
+  id               String @id @default(cuid())
+  sourceNodeId     String
+  targetNodeId     String
+  relationshipType String
+  weight           Float
+}

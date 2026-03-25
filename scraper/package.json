@@ -1,0 +1,25 @@
+{
+  "name": "indocap-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KSEI ownership scraper and Yahoo Finance price updater for IndoCap",
+  "scripts": {
+    "scrape": "npx ts-node prisma/scrape.ts",
+    "scrape-prices": "npx ts-node prisma/scrape-prices.ts",
+    "seed": "npx ts-node prisma/seed.ts",
+    "test-fetch": "npx ts-node test_fetch.ts",
+    "db:push": "npx prisma db push",
+    "db:studio": "npx prisma studio"
+  },
+  "dependencies": {
+    "yahoo-finance2": "^3.13.2"
+  },
+  "devDependencies": {
+    "@prisma/client": "^6.19.2",
+    "@types/node": "^20",
+    "playwright": "^1.58.2",
+    "prisma": "^6.19.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5"
+  }
+}
